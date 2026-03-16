@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goal Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./style.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark shadow-sm">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="navbar-brand mb-0 h1">Goal Manager</span>
+
+            <div class="d-flex align-items-center gap-3">
+                <div class="nav-tabs-custom">
+                    <a href="./index.html" class="nav-tab-link">Цілі</a>
+                    <a href="./progress.html" class="nav-tab-link active">Прогрес</a>
+                </div>
+
+                <span id="userInfo"></span>
+                <button class="btn btn-sm btn-light" id="logoutBtn">Вийти</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <div class="mb-4">
+            <h1 class="h3">Відстеження прогресу</h1>
+            <p class="text-muted mb-0">Статистика виконання цілей користувача</p>
+        </div>
+
+        <div id="statusMessage"></div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h6 text-muted">Усього цілей</h2>
+                        <div class="fs-3 fw-bold" id="totalGoals">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h6 text-muted">Виконано</h2>
+                        <div class="fs-3 fw-bold text-success" id="completedGoals">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h6 text-muted">Середній прогрес</h2>
+                        <div class="fs-3 fw-bold text-primary" id="averageProgress">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5 mb-3">Графік прогресу цілей</h2>
+                <canvas id="progressChart"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <script src="./js/utils.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+body {
+    min-height: 100vh;
+    background: #f6f6f4;
+    color: #2f2f2f;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.navbar {
+    background: #7c6cff !important;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    font-size: 1.9rem;
+    color: #ffffff !important;
+}
+
+#userInfo {
+    color: #f7f4ff;
+    font-weight: 500;
+}
+
+.nav-tabs-custom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-tab-link {
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #ffffff;
+    opacity: 0.85;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.nav-tab-link:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    opacity: 1;
+}
+
+.nav-tab-link.active {
+    background: #ffffff;
+    color: #7c6cff;
+    font-weight: 600;
+    opacity: 1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e9e5f4;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(92, 74, 122, 0.06);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #2f2f2f;
+    font-weight: 700;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #3d3750;
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 12px;
+    border: 1px solid #ddd7ee;
+    background: #fcfbff;
+    color: #2f2f2f;
+    padding: 12px 14px;
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #a99afc;
+    box-shadow: 0 0 0 0.2rem rgba(124, 108, 255, 0.12);
+    background: #ffffff;
+}
+
+.form-range::-webkit-slider-thumb {
+    background: #7c6cff;
+}
+
+.form-range::-moz-range-thumb {
+    background: #7c6cff;
+    border: none;
+}
+
+.btn {
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: #7c6cff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #6a5af9;
+}
+
+.btn-outline-primary {
+    color: #7c6cff;
+    border-color: #7c6cff;
+}
+
+.btn-outline-primary:hover {
+    background: #7c6cff;
+    border-color: #7c6cff;
+    color: #ffffff;
+}
+
+.btn-outline-danger {
+    border-color: #d7b7c9;
+    color: #9f4f74;
+}
+
+.btn-outline-danger:hover {
+    background: #9f4f74;
+    border-color: #9f4f74;
+    color: #ffffff;
+}
+
+.btn-outline-secondary {
+    border-color: #cfc8df;
+    color: #5d5670;
+}
+
+.btn-outline-secondary:hover {
+    background: #5d5670;
+    border-color: #5d5670;
+    color: #ffffff;
+}
+
+.btn-light {
+    background: #ffffff;
+    color: #5f50d9;
+    border: none;
+}
+
+.btn-light:hover {
+    background: #f2efff;
+    color: #4c3fcc;
+}
+
+.goal-card {
+    border-radius: 18px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.goal-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(92, 74, 122, 0.09);
+}
+
+.goal-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #6b59f0 !important;
+}
+
+.goal-description {
+    white-space: pre-line;
+    color: #5f596f;
+}
+
+.meta-label {
+    font-weight: 600;
+    color: #453f57;
+}
+
+.status-badge {
+    font-size: 0.82rem;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.badge.bg-primary {
+    background: #7c6cff !important;
+}
+
+.badge.bg-warning {
+    background: #f0c95f !important;
+    color: #3a2e00 !important;
+}
+
+.badge.bg-success {
+    background: #8bcf9b !important;
+    color: #184724 !important;
+}
+
+.progress {
+    background: #eee9fa;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #7c6cff, #9d8fff);
+}
+
+.alert {
+    border-radius: 14px;
+    border: none;
+    padding: 14px 16px;
+}
+
+.alert-success {
+    background: #ebf8ef;
+    color: #1f6a33;
+}
+
+.alert-danger {
+    background: #fbeaec;
+    color: #8a3650;
+}
+
+.alert-warning {
+    background: #fff6df;
+    color: #7a5a00;
+}
+
+.text-primary {
+    color: #6b59f0 !important;
+}
+
+.text-muted {
+    color: #756f84 !important;
+}
+
+a {
+    color: #6b59f0;
+}
+
+a:hover {
+    color: #5544db;
+}
+
+canvas {
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+
+    .nav-tabs-custom {
+        gap: 6px;
+    }
+
+    .nav-tab-link {
+        padding: 7px 12px;
+        font-size: 13px;
+    }
+
+    .card-body {
+        padding: 18px;
+    }
+}
