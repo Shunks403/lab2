@@ -1,5 +1,4 @@
 from pydantic import BaseModel, Field, EmailStr
-from typing import Optional
 
 
 class UserCreate(BaseModel):
@@ -19,7 +18,7 @@ class UserResponse(BaseModel):
     email: str
 
 
-class GoalCreate(BaseModel):
+class GoalBase(BaseModel):
     title: str = Field(..., min_length=3, max_length=100)
     description: str = Field(..., min_length=5, max_length=500)
     category: str = Field(..., min_length=2, max_length=50)
@@ -30,23 +29,13 @@ class GoalCreate(BaseModel):
     user_id: int
 
 
-class GoalUpdate(BaseModel):
-    title: str = Field(..., min_length=3, max_length=100)
-    description: str = Field(..., min_length=5, max_length=500)
-    category: str = Field(..., min_length=2, max_length=50)
-    priority: str = Field(..., min_length=2, max_length=20)
-    deadline: str = Field(..., min_length=8, max_length=20)
-    status: str = Field(..., min_length=2, max_length=20)
-    progress: int = Field(..., ge=0, le=100)
+class GoalCreate(GoalBase):
+    pass
 
 
-class GoalResponse(BaseModel):
+class GoalUpdate(GoalBase):
+    pass
+
+
+class GoalResponse(GoalBase):
     id: int
-    title: str
-    description: str
-    category: str
-    priority: str
-    deadline: str
-    status: str
-    progress: int
-    user_id: int

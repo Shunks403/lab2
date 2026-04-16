@@ -1,0 +1,41 @@
+
+services:
+
+  frontend:
+    build: ./frontend
+    container_name: goal_manager_frontend
+    ports:
+      - "5500:80"
+    depends_on:
+      - backend
+      
+  backend:
+    build: ./backend
+    container_name: goal_manager_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGO_URL=mongodb://mongo:27017
+      - MONGO_DB_NAME=goal_manager_db
+      - RABBITMQ_HOST=rabbitmq
+    depends_on:
+      - mongo
+      - rabbitmq
+
+  mongo:
+    image: mongo:latest
+    container_name: goal_manager_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: goal_manager_rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+      
+volumes:
+  mongo_data:

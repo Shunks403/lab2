@@ -244,7 +244,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     priority: goalData.priority,
                     deadline: goalData.deadline,
                     status: goalData.status,
-                    progress: goalData.progress
+                    progress: goalData.progress,
+                    user_id: goalData.user_id
                 });
 
                 showMessage("Ціль успішно оновлено", "success");

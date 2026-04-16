@@ -1,31 +1,41 @@
 from fastapi import APIRouter, HTTPException
+
 from app.schemas import GoalCreate, GoalUpdate, GoalResponse
-from app import storage
+from app.database import goals_collection, users_collection
+from app.db_utils import get_next_sequence
+from app.rabbitmq_publisher import publish_goal_created
 
 router = APIRouter(prefix="/api/goals", tags=["Goals"])
 
 
 @router.get("", response_model=list[GoalResponse])
 def get_goals():
-    return storage.goals
+    goals = goals_collection.find()
 
-
-@router.get("/{goal_id}", response_model=GoalResponse)
-def get_goal(goal_id: int):
-    for goal in storage.goals:
-        if goal["id"] == goal_id:
-            return goal
-    raise HTTPException(status_code=404, detail="Ціль не знайдена")
+    return [
+        {
+            "id": goal["id"],
+            "title": goal["title"],
+            "description": goal["description"],
+            "category": goal.get("category", ""),
+            "priority": goal.get("priority", ""),
+            "deadline": goal["deadline"],
+            "status": goal["status"],
+            "progress": goal.get("progress", 0),
+            "user_id": goal["user_id"]
+        }
+        for goal in goals
+    ]
 
 
 @router.post("", response_model=GoalResponse, status_code=201)
 def create_goal(goal: GoalCreate):
-    user_exists = any(user["id"] == goal.user_id for user in storage.users)
-    if not user_exists:
-        raise HTTPException(status_code=400, detail="Користувача з таким user_id не існує")
+    user = users_collection.find_one({"id": goal.user_id})
+    if not user:
+        raise HTTPException(status_code=404, detail="Користувача не знайдено")
 
     new_goal = {
-        "id": storage.goal_id_counter,
+        "id": get_next_sequence("goal_id"),
         "title": goal.title,
         "description": goal.description,
         "category": goal.category,
@@ -36,32 +46,68 @@ def create_goal(goal: GoalCreate):
         "user_id": goal.user_id
     }
 
-    storage.goals.append(new_goal)
-    storage.goal_id_counter += 1
-    return new_goal
+    goals_collection.insert_one(new_goal)
+    publish_goal_created(new_goal)
+    return {
+        "id": new_goal["id"],
+        "title": new_goal["title"],
+        "description": new_goal["description"],
+        "category": new_goal["category"],
+        "priority": new_goal["priority"],
+        "deadline": new_goal["deadline"],
+        "status": new_goal["status"],
+        "progress": new_goal["progress"],
+        "user_id": new_goal["user_id"]
+    }
 
 
 @router.put("/{goal_id}", response_model=GoalResponse)
 def update_goal(goal_id: int, goal_data: GoalUpdate):
-    for goal in storage.goals:
-        if goal["id"] == goal_id:
-            goal["title"] = goal_data.title
-            goal["description"] = goal_data.description
-            goal["category"] = goal_data.category
-            goal["priority"] = goal_data.priority
-            goal["deadline"] = goal_data.deadline
-            goal["status"] = goal_data.status
-            goal["progress"] = goal_data.progress
-            return goal
+    existing_goal = goals_collection.find_one({"id": goal_id})
+    if not existing_goal:
+        raise HTTPException(status_code=404, detail="Ціль не знайдено")
 
-    raise HTTPException(status_code=404, detail="Ціль не знайдена")
+    user = users_collection.find_one({"id": goal_data.user_id})
+    if not user:
+        raise HTTPException(status_code=404, detail="Користувача не знайдено")
+
+    update_data = {
+        "title": goal_data.title,
+        "description": goal_data.description,
+        "category": goal_data.category,
+        "priority": goal_data.priority,
+        "deadline": goal_data.deadline,
+        "status": goal_data.status,
+        "progress": goal_data.progress,
+        "user_id": goal_data.user_id
+    }
+
+    goals_collection.update_one(
+        {"id": goal_id},
+        {"$set": update_data}
+    )
+
+    updated_goal = goals_collection.find_one({"id": goal_id})
+
+    return {
+        "id": updated_goal["id"],
+        "title": updated_goal["title"],
+        "description": updated_goal["description"],
+        "category": updated_goal.get("category", ""),
+        "priority": updated_goal.get("priority", ""),
+        "deadline": updated_goal["deadline"],
+        "status": updated_goal["status"],
+        "progress": updated_goal.get("progress", 0),
+        "user_id": updated_goal["user_id"]
+    }
 
 
 @router.delete("/{goal_id}")
 def delete_goal(goal_id: int):
-    for index, goal in enumerate(storage.goals):
-        if goal["id"] == goal_id:
-            deleted_goal = storage.goals.pop(index)
-            return {"message": "Ціль видалено", "goal": deleted_goal}
+    existing_goal = goals_collection.find_one({"id": goal_id})
+    if not existing_goal:
+        raise HTTPException(status_code=404, detail="Ціль не знайдено")
 
-    raise HTTPException(status_code=404, detail="Ціль не знайдена")
+    goals_collection.delete_one({"id": goal_id})
+
+    return {"message": "Ціль успішно видалено"}
